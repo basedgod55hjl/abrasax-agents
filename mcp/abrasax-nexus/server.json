@@ -1,0 +1,45 @@
+{
+  "$schema": "../schema.json",
+  "name": "abrasax-nexus",
+  "purpose": "Local-only LLM nexus over MCP: chat, model/GGUF inventory, parallel swarm workers, self-diagnosis, master-docs excerpt. Also bridges an external NotebookLM MCP server's tools in as notebooklm__*.",
+  "transport": "http",
+  "command": "C:/Program Files/nodejs/node.exe",
+  "args": ["C:/ABRASAX/ENGINE/integration/mcp/server.js"],
+  "env_keys": [
+    "NODE_SERVER_PORT",
+    "NODE_SERVER_HOST",
+    "LOCAL_LLM_URL",
+    "LM_STUDIO_URL",
+    "OLLAMA_HOST",
+    "LOCAL_LLM_MODEL",
+    "ABRASAX_MODEL",
+    "ABRASAX_EMBEDDING_MODEL",
+    "ABRASAX_GGUF_ONLY_GEMMA4",
+    "ABRASAX_GEMMA4_FULL_CONTROL",
+    "BASEDGOD_MASTER_DOCS",
+    "NOTEBOOKLM_MCP_URL",
+    "LM_STUDIO_API_KEY",
+    "OPENAI_API_KEY",
+    "PYTHON"
+  ],
+  "env_required": [],
+  "capabilities": ["tools"],
+  "tools": [
+    "nexus_health",
+    "nexus_chat",
+    "nexus_models",
+    "nexus_ggufs",
+    "nexus_swarm",
+    "nexus_self_fix",
+    "nexus_master_docs"
+  ],
+  "source": {
+    "type": "npm",
+    "package": "express",
+    "version": "4.19.2",
+    "bin": "C:/Program Files/nodejs/node.exe"
+  },
+  "clients": ["generic"],
+  "configured_in": "src: C:/ABRASAX/ENGINE/integration/mcp/server.js (MCP mounts /mcp/jsonrpc, /mcp, /mcp/info, /mcp/tools, /mcp/sse)",
+  "notes": "Proof of life 2026: test_nexus_boot.mjs boots this exact file and passes 35/35 (7 MCP tools + all REST endpoints). Protocol owner is mcp-wire.mjs (2025-06-18/2025-03-26/2024-11-05). Requires `npm install` in ENGINE/integration/mcp - node_modules is not committed. NOTEBOOKLM_MCP_URL is optional; if unset the notebooklm bridge is skipped, if set it must expose POST <url>/mcp. Transport is streamable-HTTP-style JSON-RPC, so transport=http (stdio is not offered)."
+}

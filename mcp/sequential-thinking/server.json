@@ -1,0 +1,25 @@
+{
+  "$schema": "../schema.json",
+  "name": "sequential-thinking",
+  "purpose": "Structured step-by-step reasoning scratchpad with revision and branching of thoughts.",
+  "transport": "stdio",
+  "command": "C:/Program Files/nodejs/node.exe",
+  "args": [
+    "C:/Program Files/nodejs/node_modules/npm/bin/npx-cli.js",
+    "-y",
+    "@modelcontextprotocol/server-sequential-thinking"
+  ],
+  "env_keys": ["DISABLE_THOUGHT_LOGGING"],
+  "env_required": [],
+  "capabilities": ["tools"],
+  "tools": ["sequentialthinking"],
+  "source": {
+    "type": "npm",
+    "package": "@modelcontextprotocol/server-sequential-thinking",
+    "version": "1.0.0",
+    "bin": "mcp-server-sequential-thinking"
+  },
+  "clients": ["opencode"],
+  "configured_in": "C:/Users/sirch/.config/opencode/opencode.json#/mcp/sequential-thinking",
+  "notes": "Single tool with an open-ended thought array. DISABLE_THOUGHT_LOGGING quiets stderr thought dumps."
+}

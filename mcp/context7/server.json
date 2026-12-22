@@ -1,0 +1,25 @@
+{
+  "$schema": "../schema.json",
+  "name": "context7",
+  "purpose": "Fetch version-accurate library documentation so coding agents stop guessing APIs.",
+  "transport": "stdio",
+  "command": "C:/Program Files/nodejs/node.exe",
+  "args": [
+    "C:/Program Files/nodejs/node_modules/npm/bin/npx-cli.js",
+    "-y",
+    "@upstash/context7-mcp"
+  ],
+  "env_keys": ["CONTEXT7_API_KEY", "CONTEXT7_API_URL"],
+  "env_required": [],
+  "capabilities": ["tools"],
+  "tools": ["resolve-library-id", "query-docs"],
+  "source": {
+    "type": "npm",
+    "package": "@upstash/context7-mcp",
+    "version": "4.4.2",
+    "bin": "context7-mcp"
+  },
+  "clients": ["opencode"],
+  "configured_in": "C:/Users/sirch/.config/opencode/opencode.json#/mcp/context7",
+  "notes": "Tool names read from the cached v4.4.2 bundle. CONTEXT7_API_KEY is optional (higher rate limits); CONTEXT7_API_URL overrides the upstream endpoint."
+}

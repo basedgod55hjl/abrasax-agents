@@ -1,0 +1,159 @@
+{
+  "version": 1,
+  "updated": "2026-11-01T23:50:00-0400",
+  "comment": "ABRASAX LLM power system. Secrets come from .env (C:\\ABRASAX\\.env or SOURCE\\.env) via the env names below ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â never inline here.",
+  "policy": {
+    "order": [
+      "lmstudio",
+      "deepseek",
+      "nvidia",
+      "xpl"
+    ],
+    "auto_fallback": true,
+    "jev_gate": true,
+    "notes": "2026-12-14 WIRING (operator): LM Studio resident = gemma-4-e4b-it-obliterated loaded under identifier 'neo' (ctx 8192, TTL pinned). Every local model pin, route ladder, alias and script default now says 'neo'. Chain: lmstudio -> deepseek -> nvidia -> xpl. llamacpp-local RETIRED 2026-11-16; xpl dead until a new virtual key is issued.",
+    "zero_cost_order": [
+      "lmstudio"
+    ],
+    "mode": "auto",
+    "local_switch_when_up": true,
+    "paid_fallback": true,
+    "route_ladder": {
+      "provider": "lmstudio",
+      "tools": true,
+      "order": [
+        "neo"
+      ],
+      "set": "2026-12-14 by operator directive: route -> lmstudio neo (= gemma-4-e4b-it-obliterated) [tools]; all aliases on this model"
+    },
+    "updated": "2026-12-14T14:20Z",
+    "failover": {
+      "scope": "provider",
+      "provider": "lmstudio",
+      "model": "neo",
+      "then_provider": "deepseek",
+      "note": "2026-12-14 operator directive: primary = lmstudio/neo (gemma-4-e4b-it-obliterated, identifier 'neo'). Provider-level failover lands on deepseek, then nvidia. Ladder order is authoritative for model choice; policy.order is authoritative for provider choice."
+    }
+  },
+  "providers": {
+    "lmstudio": {
+      "type": "openai",
+      "base_url": "http://127.0.0.1:1234/v1",
+      "api_key_env": "LM_STUDIO_API_KEY",
+      "models": {
+        "default": "neo",
+        "primary": "neo",
+        "heavy": "neo",
+        "reasoning": "neo",
+        "reason": "neo",
+        "registry_default": "neo",
+        "fast": "neo",
+        "liquid": "neo",
+        "nano": "neo",
+        "gemma": "neo",
+        "embed": "text-embedding-nomic-embed-text-v1.5",
+        "obliterated": "neo",
+        "visible": "neo"
+      },
+      "loaded_now": [
+        "neo",
+        "text-embedding-nomic-embed-text-v1.5"
+      ],
+      "notes": {
+        "identity": "neo == LM Studio identifier for gemma-4-e4b-it-obliterated (gemma 4 obliterated). Loaded 2026-12-14: lms load gemma-4-e4b-it-obliterated --identifier neo --context-length 8192 --gpu max. /v1/models lists it as id 'neo'.",
+        "jit_load": "2026-12-14: resident = neo (gemma-4-e4b-it-obliterated) + text-embedding-nomic-embed-text-v1.5. Tools/reasoning/vision all on neo. gemma-e2b, gemma-4-12b, lfm2.5, unity-csharp-coder are NOT resident - never re-pin.",
+        "single_gpu": "Shares the single 6 GB GTX 1660 Ti with the other local GGUF backend; the two cannot hold a model simultaneously. Use tools/stack_arbiter.py to choose which one is resident, and tools/verify_provider_chain.py --mode=auto to test without false failures.",
+        "vram": "Live truth measured 2026-12-14: LM Studio up on :1234, 'neo' (gemma-4-e4b-it-obliterated) loaded and answering /v1/chat/completions. Primary route.",
+        "restart": "If the alias is lost after an LM Studio restart: lms unload --all && lms load gemma-4-e4b-it-obliterated --identifier neo --context-length 8192 --gpu max --yes"
+      },
+      "local": true
+    },
+    "nvidia": {
+      "type": "openai",
+      "base_url_env": "NVIDIA_BASE_URL",
+      "base_url": "https://integrate.api.nvidia.com/v1",
+      "api_key_env": [
+        "NVIDIA_API_KEY_1",
+        "NVIDIA_API_KEY_2"
+      ],
+      "rotation": "sequential-on-401/429",
+      "models": {
+        "default": "nvidia/nemotron-3-ultra-550b-a55b"
+      }
+    },
+    "xpl": {
+      "type": "openai",
+      "base_url_env": "XPL_BASE_URL",
+      "base_url": "https://api.experientiallabs.ai/v1",
+      "api_key_env": "XPL_API_KEY",
+      "models": {
+        "default": "deepseek-v4.1-flash-uncensored",
+        "uncensored": true
+      },
+      "notes": "MEASURED 2026-10-31: HTTP 429 insufficient_credits ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â 'Your organization has no available platform credits (available after reservations: -0.28 credits)'. Auth, base_url and model id are accepted; the account has no credits. Billing state, not a config fault; retry only after topping up. Endpoint returns reasoning_content alongside content; usage.cost tracked.",
+      "status": {
+        "state": "blocked",
+        "reason": "401 invalid_key — gateway key invalid, expired, or revoked",
+        "checked": "2026-11-09"
+      }
+    },
+    "llamacpp-local": {
+      "retired": true,
+      "retired_note": "RETIRED 2026-11-16 by operator order ('stop llamacpp'): LM Studio (:1234) is the sole inference foundation; llama-server double-occupied the 6 GB card and pushed the host under the 1.2 GB RAM crash floor. Kept out of policy.order/zero_cost_order. Do not re-add without operator approval.",
+      "type": "openai",
+      "base_url": "http://127.0.0.1:8083/v1",
+      "models": {
+        "default": "C:\\Users\\lucar\\.lmstudio\\models\\lmstudio-community\\LFM2.5-1.2B-Instruct-GGUF\\LFM2.5-1.2B-Instruct-Q6_K.gguf",
+        "maverick": "C:\\Users\\lucar\\.lmstudio\\models\\ErenAta00\\Maverick-4B-Unity-XR-Agent-1.1\\Maverick-4B-Unity-XR-Agent-1.1.Q4_K_M.gguf",
+        "coder": "C:\\Users\\lucar\\.lmstudio\\models\\HussainIsWashed\\unity-csharp-coder\\qwen2.5-coder-7b-instruct.Q4_K_M.gguf"
+      },
+      "notes": "llama.cpp built from source at C:/ABRASAX/BUILD/llamacpp (CUDA). Launch with the native build. HISTORY: on 2026-10-31 the binary was a 10,752-byte stub that imported llama-server-impl.dll while that DLL was absent, exiting 0xC0000135 STATUS_DLL_NOT_FOUND; the provider was temporarily repointed at LM Studio's bundled CUDA build. The build was recompiled at 2026-10-31 21:15:11 and now resolves every import (tools/probe_pe_imports.py => all imports resolve), and a live instance serves :8083. Re-verify with tools/probe_pe_imports.py before trusting either path.",
+      "local": true,
+      "launch": "\"C:\\ABRASAX\\BUILD\\llamacpp\\build\\bin\\llama-server.exe\" --model <gguf> --port 8083 --host 127.0.0.1 -ngl 99 -c 4096 --no-webui",
+      "measured": {
+        "note": "prior measured block invalidated (describes a build state that no longer exists)",
+        "status": "UNVERIFIED_PENDING_PROBE"
+      },
+      "backend_dir": "C:\\ABRASAX\\BUILD\\llamacpp\\build\\bin",
+      "model_path_status": {
+        "default": "dolphin-llama3-zh-cn-uncensored",
+        "maverick": false,
+        "coder": false
+      }
+    },
+    "neo": {
+      "type": "native",
+      "adapter": "abrasax.neo_loader",
+      "models": {
+        "default": "ABRASAX-NEO",
+        "path": "C:/ABRASAX/MODELS/gguf/ABRASAX-NEO.gguf"
+      },
+      "notes": "TWO faces, one name: (1) inside the lmstudio provider, model id 'neo' is the LM Studio identifier for the real gemma-4-e4b-it-obliterated GGUF and is the primary route (in policy.route_ladder). (2) this native provider is the C:\\abrasax genesis artifact: 21 tensors, deterministic SHA-256 -> Box-Muller -> K/PHI weights, numpy forward pass over ABRASAX-NEO.gguf via abrasax.neo_loader. Text quality of (2) is meaningless - reach it only by explicit model 'neo:<prompt>' (run neo_chat.py --model ...). Never put native neo into policy.order.",
+      "local": true
+    },
+    "deepseek": {
+      "type": "openai",
+      "base_url_env": "DEEPSEEK_BASE_URL",
+      "base_url": "https://api.deepseek.com",
+      "api_key_env": [
+        "DEEPSEEK_API_KEY"
+      ],
+      "rotation": "single-key",
+      "models": {
+        "default": "deepseek-flash",
+        "aliases": {
+          "deepseek-chat": "deepseek-flash",
+          "deepseek-reasoner": "deepseek-flash"
+        },
+        "ladder": [
+          "deepseek-flash",
+          "deepseek-v4-pro"
+        ],
+        "ladder_tools": true,
+        "failover": "deepseek-v4-pro",
+        "failover_note": "model-level only: same key, same balance. Does not survive 402/401."
+      },
+      "notes": "DeepSeek Flash via the OpenAI-compatible surface. Measured 2026-10-31: /models lists deepseek-flash and deepseek-v4-pro; deepseek-chat and deepseek-reasoner both resolve to deepseek-flash on this account, so aliases are recorded rather than assumed."
+    }
+  }
+}

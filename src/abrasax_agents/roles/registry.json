@@ -1,0 +1,29 @@
+{
+    "agentRegistries": {
+        "claude": ".claude/agents/",
+        "workspace": ".agents/"
+    },
+    "defaultProvider": "huihui-qwen3.5-9b-abliterated",
+    "routing": {
+        "code_review": "02-code-reviewer",
+        "security": "03-security-auditor",
+        "architecture": "01-architect",
+        "documentation": "05-docs-writer",
+        "testing": "04-test-engineer",
+        "research": "13-researcher",
+        "memory": "15-memory-keeper",
+        "orchestration": "45-meta-orchestrator"
+    },
+    "collaborationProtocol": {
+        "maxParallelAgents": 4,
+        "validationRequired": true,
+        "noSelfApproval": true,
+        "verificationPasses": [
+            "lint",
+            "compile",
+            "test",
+            "benchmark",
+            "docs"
+        ]
+    }
+}

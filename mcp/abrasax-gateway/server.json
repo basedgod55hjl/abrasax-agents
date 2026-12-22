@@ -1,0 +1,33 @@
+{
+  "$schema": "../schema.json",
+  "name": "abrasax-gateway",
+  "purpose": "Swarm bridge over MCP: Agent Zero and Clawdbot messaging, NotebookLM MCP passthrough, Loki LogQL queries, and cross-service health.",
+  "transport": "http",
+  "command": "C:/Program Files/nodejs/node.exe",
+  "args": ["C:/ABRASAX/ENGINE/integration/mcp/mcp-gateway.js"],
+  "env_keys": [
+    "PORT",
+    "AGENT_ZERO_URL",
+    "CLAWDBOT_URL",
+    "NOTEBOOKLM_MCP_URL",
+    "LOKI_MCP_URL"
+  ],
+  "env_required": [],
+  "capabilities": ["tools"],
+  "tools": [
+    "agent_zero_query",
+    "notebooklm_query",
+    "system_status",
+    "loki_query",
+    "agent_communicate"
+  ],
+  "source": {
+    "type": "npm",
+    "package": "cors",
+    "version": "2.8.6",
+    "bin": "C:/Program Files/nodejs/node.exe"
+  },
+  "clients": ["generic"],
+  "configured_in": "src: C:/ABRASAX/ENGINE/integration/mcp/mcp-gateway.js (default port 8081)",
+  "notes": "Tested live by test_mcp_wire.mjs: mounts on an ephemeral port, 5 tools over MCP, and system_status degrades unreachable upstreams to strings instead of throwing. Defaults point at docker-style hostnames (agent-zero, clawdbot); on the bare Windows host set AGENT_ZERO_URL/CLAWDBOT_URL or those tools return upstream errors. Shares mcp-wire.mjs with abrasax-nexus."
+}

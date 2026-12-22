@@ -1,0 +1,44 @@
+# Secrets and local environment — never commit real keys
+.env
+.env.*
+*.env
+!.env.example
+.secrets/
+memory/hex_auth_token.txt
+*.pem
+*.key
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+htmlcov/
+.coverage
+coverage.xml
+junit.xml
+
+# Runtime state written by the agent loop
+state/
+LOGS/
+logs/
+*.jsonl
+*.log
+
+# Model weights stay external (see config/llm/providers.json: lmstudio)
+models/*.gguf
+models/*.safetensors
+models/*.bin
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

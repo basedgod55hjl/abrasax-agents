@@ -1,0 +1,35 @@
+{
+  "$schema": "../schema.json",
+  "name": "memory",
+  "purpose": "Persistent knowledge-graph memory: entities, relations and observations that survive sessions.",
+  "transport": "stdio",
+  "command": "C:/Program Files/nodejs/node.exe",
+  "args": [
+    "C:/Program Files/nodejs/node_modules/npm/bin/npx-cli.js",
+    "-y",
+    "@modelcontextprotocol/server-memory"
+  ],
+  "env_keys": ["MEMORY_FILE_PATH"],
+  "env_required": [],
+  "capabilities": ["tools"],
+  "tools": [
+    "create_entities",
+    "create_relations",
+    "add_observations",
+    "delete_entities",
+    "delete_observations",
+    "delete_relations",
+    "read_graph",
+    "search_nodes",
+    "open_nodes"
+  ],
+  "source": {
+    "type": "npm",
+    "package": "@modelcontextprotocol/server-memory",
+    "version": "1.0.0",
+    "bin": "mcp-server-memory"
+  },
+  "clients": ["opencode"],
+  "configured_in": "C:/Users/sirch/.config/opencode/opencode.json#/mcp/memory",
+  "notes": "Nine tools extracted from the cached dist bundle. MEMORY_FILE_PATH is optional; default is a memory.json beside the package cwd."
+}

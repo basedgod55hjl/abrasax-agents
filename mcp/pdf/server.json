@@ -1,0 +1,33 @@
+{
+  "$schema": "../schema.json",
+  "name": "pdf",
+  "purpose": "Open local or remote PDFs and stream their bytes into an interactive viewer with paginated reads.",
+  "transport": "stdio",
+  "command": "C:/Program Files/nodejs/node.exe",
+  "args": [
+    "C:/Program Files/nodejs/node_modules/npm/bin/npx-cli.js",
+    "-y",
+    "@modelcontextprotocol/server-pdf",
+    "--stdio"
+  ],
+  "env_keys": ["PDF_SERVER_ALLOW_LOOPBACK_HTTP"],
+  "env_required": [],
+  "capabilities": ["tools", "resources"],
+  "tools": [
+    "list_pdfs",
+    "display_pdf",
+    "read_pdf_bytes",
+    "interact",
+    "poll_pdf_commands",
+    "submit_page_data"
+  ],
+  "source": {
+    "type": "npm",
+    "package": "@modelcontextprotocol/server-pdf",
+    "version": "2.0.3",
+    "bin": "mcp-pdf-server"
+  },
+  "clients": ["opencode"],
+  "configured_in": "C:/Users/sirch/.config/opencode/opencode.json#/mcp/pdf",
+  "notes": "registerTool(\"list_pdfs\") and registerTool(\"interact\") plus registerResource for ui://pdf-viewer/mcp-app.html in dist/server.js. interact, poll_pdf_commands and submit_page_data exist only when interact mode is enabled (--enable-interact); --stdio is the launch flag used by the registered config."
+}

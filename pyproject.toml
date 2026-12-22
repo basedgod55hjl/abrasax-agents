@@ -1,0 +1,50 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "abrasax-agents"
+version = "0.1.0"
+description = "Agent runtime for ABRASAX: role specs, provider hub, message buses, framed IPC, MCP bridge"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "ABRASAX contributors" }]
+keywords = ["abrasax", "agents", "llm", "lmstudio", "mcp", "ipc"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Developers",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+]
+dependencies = ["requests>=2.31"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6"]
+codecs = ["msgpack>=1.0"]
+
+[project.scripts]
+abrasax-agents = "abrasax_agents.cli:main"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+abrasax_agents = ["roles/*.md", "roles/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+# correctness only; the copied modules predate a full style pass
+select = ["E9", "F63", "F7", "F82"]

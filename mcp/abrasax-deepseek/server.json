@@ -1,0 +1,32 @@
+{
+  "$schema": "../schema.json",
+  "name": "abrasax-deepseek",
+  "purpose": "DeepSeek Reasoner bridge over MCP: deep reasoning, symbol/hex decoding, script generation, K-calibration parameter search, and 555 corpus analysis.",
+  "transport": "stdio",
+  "command": "C:/ABRASAX/.venv/Scripts/python.exe",
+  "args": [
+    "C:/ABRASAX/CONFIG/source-claude/mcp/deepseek_mcp.py",
+    "--server"
+  ],
+  "env_keys": [
+    "DEEPSEEK_API_KEY",
+    "PYTHONUTF8"
+  ],
+  "env_required": ["DEEPSEEK_API_KEY"],
+  "capabilities": ["tools"],
+  "tools": [
+    "deepseek_chat",
+    "deepseek_reason",
+    "deepseek_status",
+    "deepseek_autonomy"
+  ],
+  "source": {
+    "type": "binary",
+    "package": "deepseek_mcp.py",
+    "version": "1.1.0",
+    "bin": "C:/ABRASAX/CONFIG/source-claude/mcp/deepseek_mcp.py"
+  },
+  "clients": ["generic"],
+  "configured_in": "src: C:/ABRASAX/CONFIG/source-claude/mcp/deepseek_mcp.py (stdio JSON-RPC, `--server` flag)",
+  "notes": "Stdlib only - no pip install needed. Interpreter C:/ABRASAX/.venv/Scripts/python.exe (Python 3.11.9, verified 2026-10-31). DEEPSEEK_API_KEY is the only required secret; without it the server starts but reports Health: offline. Former ENGINE/integration/mcp copy and PYTHON/.venv_gui are gone from this host (2026-10-31 audit); repointed to the surviving source-claude copy, which exposes 4 tools (analyze_symbols/generate_script/k_calibration/analyze_555 only existed in the lost ENGINE copy)."
+}
